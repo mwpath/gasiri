@@ -691,6 +691,7 @@
       <div class="tp-nav__item" data-menu="1"><a href="./nature.html" class="tp-nav__link">자연과 회복</a></div>
       <div class="tp-nav__item" data-menu="2"><a href="./kids-program.html" class="tp-nav__link">프로그램 소개</a></div>
       <div class="tp-nav__item" data-menu="3"><a href="./live-program.html" class="tp-nav__link">진행 중인 프로그램</a></div>
+      <div class="tp-nav__item" data-menu="4"><a href="./notice.html" class="tp-nav__link">소식</a></div>
     </nav>
 
     <div class="tp-lang">
@@ -727,6 +728,11 @@
         <a href="./live-program.html" class="tp-dropdown__link">진행 중인 프로그램</a>
         <a href="./contact.html" class="tp-dropdown__link">참여 및 문의</a>
         
+      </div>
+      <div class="tp-dropdown__col" data-col="4">
+        <a href="./notice.html" class="tp-dropdown__link">공지사항</a>
+        <a href="./gallery.html" class="tp-dropdown__link">행사 갤러리</a>
+        <a href="./events.html" class="tp-dropdown__link">이벤트</a>
       </div>
     </div>
   </div>
@@ -801,6 +807,20 @@
         <a href="./calender.html" class="tp-mobile-sub__link">연간 프로그램</a>
         <a href="./live-program.html" class="tp-mobile-sub__link">진행 중인 프로그램</a>
         <a href="./contact.html" class="tp-mobile-sub__link">참여 및 문의</a>
+      </div>
+    </div>
+
+    <div class="tp-mobile-nav__item">
+      <button class="tp-mobile-nav__link" data-mobile="4" type="button">
+        <span>소식</span>
+        <svg class="tp-mobile-nav__arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 9L12 15L18 9" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="tp-mobile-sub" data-mobile-sub="4">
+        <a href="./notice.html" class="tp-mobile-sub__link">공지사항</a>
+        <a href="./gallery.html" class="tp-mobile-sub__link">행사 갤러리</a>
+        <a href="./events.html" class="tp-mobile-sub__link">이벤트</a>
       </div>
     </div>
   </div>

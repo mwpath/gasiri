@@ -103,7 +103,7 @@ document.write(`
     /* 사이트맵 */
     #nwFooter .sitemap{
       display:grid;
-      grid-template-columns:repeat(4, minmax(0,1fr));
+      grid-template-columns:repeat(5, minmax(0,1fr));
       gap:28px 26px;
       padding-top:6px;
     }
@@ -390,6 +390,15 @@ document.write(`
             <li><a href="./calender.html">연간 프로그램</a></li>
             <li><a href="./live-program.html">진행 중인 프로그램</a></li>
             <li><a href="./contact.html">참여 및 문의</a></li>
+          </ul>
+        </div>
+
+        <div class="menu-group">
+          <strong class="menu-title">소식</strong>
+          <ul class="menu-list">
+            <li><a href="./notice.html">공지사항</a></li>
+            <li><a href="./gallery.html">행사 갤러리</a></li>
+            <li><a href="./events.html">이벤트</a></li>
           </ul>
         </div>
       </nav>
