@@ -236,6 +236,7 @@
     #noticeBoard .body.is-html li > p{ margin:0; }
     #noticeBoard .body.is-html blockquote{ margin:1em 0; border-left:4px solid var(--brand); background:#f2f6ea; padding:.9em 1.2em; border-radius:0 12px 12px 0; color:#3b4634; }
     #noticeBoard .body.is-html hr{ border:0; border-top:1px solid var(--line); margin:1.8em 0; }
+    #noticeBoard .body.is-html video{ display:block; width:100%; max-height:80vh; border-radius:14px; margin:1.2em auto; background:#000; }
     #noticeBoard .body.is-html img{ display:block; max-width:100%; height:auto; border-radius:14px; margin:1.2em auto; }
     #noticeBoard .body.is-html a{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
 
@@ -290,8 +291,10 @@
       return esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,)\]'"])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
     }
     // 관리자 편집기 본문(HTML)을 허용된 태그만 남기고 표시. v1 일반 텍스트는 줄바꿈·링크 처리
+    // 관리자에서 올린 파일은 이 사이트 저장소의 /img/board, /video/board, /files/board 에 있음
+    function mediaOk(v){ v = String(v || ''); return /^https?:\/\//i.test(v) || /^\/(img|video|files)\/board\/[\w\-./]+$/.test(v); }
     function cleanHtml(html){
-      var ALLOW = {P:1,BR:1,STRONG:1,B:1,EM:1,I:1,U:1,S:1,H2:1,H3:1,H4:1,UL:1,OL:1,LI:1,BLOCKQUOTE:1,A:1,IMG:1,HR:1,SPAN:1};
+      var ALLOW = {P:1,BR:1,STRONG:1,B:1,EM:1,I:1,U:1,S:1,H2:1,H3:1,H4:1,UL:1,OL:1,LI:1,BLOCKQUOTE:1,A:1,IMG:1,VIDEO:1,HR:1,SPAN:1};
       var doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html');
       var box = doc.body.firstChild;
       (function walk(n){
@@ -305,21 +308,22 @@
           Array.prototype.slice.call(c.attributes).forEach(function(a){
             var k = a.name, v = a.value;
             var ok = (k === 'href' && c.tagName === 'A' && /^(https?:|mailto:|tel:|\.\/|\/(?!\/)|#)/i.test(v)) ||
-                     (k === 'src' && c.tagName === 'IMG' && /^https?:\/\//i.test(v)) ||
+                     (k === 'src' && (c.tagName === 'IMG' || c.tagName === 'VIDEO') && mediaOk(v)) ||
                      (k === 'alt' && c.tagName === 'IMG') ||
                      (k === 'style' && /^\s*text-align:\s*(left|center|right|justify);?\s*$/i.test(v));
             if (!ok) c.removeAttribute(k);
           });
           if (c.tagName === 'A' && /^https?:/i.test(c.getAttribute('href')||'')){ c.setAttribute('target','_blank'); c.setAttribute('rel','noopener'); }
           if (c.tagName === 'IMG'){ if (!c.getAttribute('src')){ c.remove(); return; } c.setAttribute('loading','lazy'); c.setAttribute('decoding','async'); }
+          if (c.tagName === 'VIDEO'){ if (!c.getAttribute('src')){ c.remove(); return; } c.setAttribute('controls',''); c.setAttribute('playsinline',''); c.setAttribute('preload','metadata'); c.innerHTML = ''; return; }
           walk(c);
         });
       })(box);
       return box.innerHTML;
     }
-    function isHtml(s){ return /<\/?(p|h[1-6]|ul|ol|li|img|br|strong|em|blockquote|a)\b/i.test(s || ''); }
+    function isHtml(s){ return /<\/?(p|h[1-6]|ul|ol|li|img|video|br|strong|em|blockquote|a)\b/i.test(s || ''); }
     function renderBody(s){ return isHtml(s) ? cleanHtml(s) : linkify(s); }
-    function safeUrl(u){ u = String(u||''); return /^https?:\/\//i.test(u) ? u : '#'; }
+    function safeUrl(u){ u = String(u||''); return mediaOk(u) ? u : '#'; }
     function kst(iso){ var d = new Date(new Date(iso).getTime() + 9*3600e3); return d.toISOString().slice(0,10).replace(/-/g,'.'); }
     function pday(n){ return n.post_date ? String(n.post_date).replace(/-/g,'.') : kst(n.created_at); }
     function isNew(iso){ return Date.now() - new Date(iso).getTime() < 7*864e5; }

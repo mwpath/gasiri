@@ -256,7 +256,7 @@
         });
     }
     function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-    function safeUrl(u){ u = String(u||''); return /^https?:\/\//i.test(u) ? u : ''; }
+    function safeUrl(u){ u = String(u||''); return (/^https?:\/\//i.test(u) || /^\/(img|video|files)\/board\/[\w\-./]+$/.test(u)) ? u : ''; }
     function d(s){ return s ? String(s).replace(/-/g,'.') : ''; }
     function qsVal(k){ return new URLSearchParams(location.search).get(k); }
     function fail(){ root.innerHTML = '<div class="state">갤러리를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>'; }
